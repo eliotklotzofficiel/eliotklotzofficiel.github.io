@@ -1052,6 +1052,140 @@
     background: rgba(180,60,60,0.05);
   }
 
+  /* ================= THÈME DE NOËL (actif du 1er déc. au 6 janv.) ================= */
+  :root { --noel-red: #D4473B; --noel-pine: #3F8F68; }
+
+  @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  @keyframes swing { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+  @keyframes glow-pulse {
+    0%,100% { box-shadow: 0 0 0 rgba(212,71,59,0); }
+    50% { box-shadow: 0 0 18px rgba(212,71,59,0.35); }
+  }
+
+  .snow {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  .garland {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 30px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 101;
+  }
+  .garland svg { position: absolute; top: 0; left: 0; }
+  .bulb {
+    position: absolute;
+    width: 7px; height: 11px;
+    margin-left: -3.5px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--c);
+    box-shadow: 0 0 9px 2px var(--c);
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  .bulb::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: 2px;
+    width: 3px; height: 4px;
+    background: #6b5724;
+    border-radius: 1px;
+  }
+
+  body.festive nav { padding-top: 2rem; }
+
+  .hero-noel {
+    display: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #F3D98A;
+    margin-bottom: 1.2rem;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  body.festive .hero-noel.on { display: block; }
+
+  body.festive .hero-title em {
+    background: linear-gradient(90deg, #C9A84C 0%, #FFF3C4 25%, #C9A84C 50%, #FFF3C4 75%, #C9A84C 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 14px rgba(0,0,0,0.85));
+    animation: shimmer 5s linear infinite;
+  }
+
+  body.festive .hero-cta {
+    border-color: rgba(212,71,59,0.6);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  body.festive .hero-cta:hover { background: rgba(212,71,59,0.12); border-color: var(--noel-red); }
+
+  body.festive .section-label::after {
+    content: '❄';
+    display: inline-block;
+    color: #CFE3F0;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    animation: spin-slow 12s linear infinite;
+  }
+
+  body.festive .gold-sep {
+    height: 2px;
+    background: linear-gradient(to right, transparent 0%, var(--gold) 18%, var(--noel-red) 38%, var(--gold) 50%, var(--noel-pine) 62%, var(--gold) 82%, transparent 100%);
+    opacity: 0.75;
+  }
+
+  /* Boule de Noël suspendue au bloc date */
+  body.festive .concert-date-block {
+    position: relative;
+    border-color: rgba(212,71,59,0.4);
+  }
+  body.festive .concert-date-block::before {
+    content: '';
+    position: absolute;
+    top: -26px; left: 50%;
+    width: 16px; height: 26px;
+    margin-left: -8px;
+    transform-origin: 50% 0;
+    background:
+      radial-gradient(circle at 38% calc(100% - 9px), #FF8E80 0 2px, transparent 2.5px),
+      radial-gradient(circle at 50% calc(100% - 8px), #D4473B 0 8px, transparent 8.5px),
+      linear-gradient(#8B6E2E, #8B6E2E) 50% 0 / 1px 14px no-repeat;
+    animation: swing 3.2s ease-in-out infinite;
+  }
+  body.festive .concert-badge.upcoming {
+    color: #F3D98A;
+    border-color: rgba(212,71,59,0.55);
+    background: rgba(212,71,59,0.08);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  body.festive .instrument-card:hover .instrument-icon { animation: swing 1s ease-in-out infinite; }
+
+  /* Apparition au scroll */
+  .reveal { opacity: 0; transform: translateY(26px); }
+  .reveal.in { animation: fade-up 0.8s ease forwards; }
+
+  @media (max-width: 768px) {
+    body.festive nav { padding-top: 1.8rem; }
+    .hero-noel { font-size: 0.65rem; letter-spacing: 0.3em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bulb, .hero-noel, .hero-cta, .concert-badge, body.festive .hero-title em,
+    body.festive .section-label::after, body.festive .concert-date-block::before,
+    body.festive .instrument-card:hover .instrument-icon { animation: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+  }
+
   /* RESPONSIVE */
   @media (max-width: 768px) {
     .reviews-grid { grid-template-columns: 1fr; }
@@ -1125,6 +1259,7 @@
   </div>
 
   <div class="hero-content">
+    <p class="hero-noel" id="heroNoel"></p>
     <p class="hero-eyebrow">Percussion · Conservatoire de Strasbourg · Alsace</p>
     <h1 class="hero-title">Eliot <em>Klotz</em></h1>
     <p class="hero-subtitle">Percussion, orchestre, et tout ce qui va avec</p>
@@ -1274,30 +1409,14 @@
 
       <div class="concert-item">
         <div class="concert-date-block">
-          <div class="concert-day">28</div>
-          <div class="concert-month">Novembre</div>
+          <div class="concert-day">20</div>
+          <div class="concert-month">Décembre</div>
         </div>
         <div class="concert-info">
           <div class="concert-title-row">
-            <img src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/logo%20MHG.jpg" alt="Logo Musique Harmonie Gambsheim" class="concert-logo">
-            <div class="concert-title">Concert d'automne</div>
+            <div class="concert-title">Concert à Boofzheim</div>
           </div>
-          <div class="concert-venue">Avec la <strong>Musique Harmonie de Gambsheim</strong></div>
-        </div>
-        <div class="concert-badge upcoming">À venir</div>
-      </div>
-
-      <div class="concert-item">
-        <div class="concert-date-block">
-          <div class="concert-day">29</div>
-          <div class="concert-month">Novembre</div>
-        </div>
-        <div class="concert-info">
-          <div class="concert-title-row">
-            <img src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/logo%20MHG.jpg" alt="Logo Musique Harmonie Gambsheim" class="concert-logo">
-            <div class="concert-title">Concert d'automne</div>
-          </div>
-          <div class="concert-venue">Avec la <strong>Musique Harmonie de Gambsheim</strong></div>
+          <div class="concert-venue">Avec l'<strong>Harmonie de Boofzheim</strong> · en renfort</div>
         </div>
         <div class="concert-badge upcoming">À venir</div>
       </div>
@@ -1519,6 +1638,125 @@
     success.style.display = 'block';
     setTimeout(() => { success.style.display = 'none'; }, 3000);
   }
+
+  // --- AMBIANCE DE NOËL (automatique du 1er décembre au 6 janvier) ---
+  (function() {
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    const festive = m === 11 || (m === 0 && d <= 6);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Apparition au scroll (toute l'année)
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.instrument-card, .blog-card, .concert-item, .stat-item, .review-form-wrapper').forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.animationDelay = ((i % 3) * 0.1) + 's';
+        io.observe(el);
+      });
+    }
+
+    if (!festive) return;
+    document.body.classList.add('festive');
+
+    // Compte à rebours / voeux dans le hero
+    const pill = document.getElementById('heroNoel');
+    const noel = new Date(y, 11, 25);
+    const today = new Date(y, m, d);
+    const diff = Math.round((noel - today) / 86400000);
+    let txt = '';
+    if (m === 0) txt = 'Bonne année ' + y;
+    else if (diff > 1) txt = 'Noël dans ' + diff + ' jours';
+    else if (diff === 1) txt = 'Noël, c\'est demain';
+    else if (diff === 0) txt = 'Joyeux Noël';
+    else txt = 'Bonne année ' + (y + 1);
+    pill.textContent = '✦ ' + txt + ' ✦';
+    pill.classList.add('on');
+
+    // Mention dans le pied de page
+    const copy = document.querySelector('.footer-copy');
+    if (copy) copy.textContent += ' · Joyeuses fêtes 🎄';
+
+    // Guirlande lumineuse
+    const g = document.createElement('div');
+    g.className = 'garland';
+    g.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(g);
+    const colors = ['#D4473B', '#E8C96A', '#3F8F68', '#F5EED8', '#D4473B', '#E8C96A'];
+
+    function buildGarland() {
+      const w = window.innerWidth;
+      const seg = Math.max(120, Math.min(190, w / 6));
+      const sag = 9, gap = 34;
+      const yAt = x => { const t = (x % seg) / seg; return 3 + sag * (1 - Math.pow(2 * t - 1, 2)); };
+      let path = 'M0 ' + yAt(0).toFixed(1);
+      for (let x = 4; x <= w + 4; x += 4) path += ' L' + x + ' ' + yAt(x).toFixed(1);
+      let bulbs = '', i = 0;
+      for (let x = gap / 2; x < w; x += gap, i++) {
+        bulbs += '<span class="bulb" style="left:' + x + 'px;top:' + yAt(x).toFixed(1) +
+                 'px;--c:' + colors[i % colors.length] + ';animation-delay:' + ((i % 7) * 0.35) + 's"></span>';
+      }
+      g.innerHTML = '<svg width="' + w + '" height="' + (sag + 8) + '"><path d="' + path +
+                    '" fill="none" stroke="#6b5724" stroke-width="1.2"/></svg>' + bulbs;
+    }
+    buildGarland();
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildGarland, 150); });
+
+    // Neige
+    if (reduce) return;
+    const c = document.createElement('canvas');
+    c.className = 'snow';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    const ctx = c.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W, H, flakes = [];
+
+    function make(init) {
+      return {
+        x: Math.random() * W,
+        y: init ? Math.random() * H : -10,
+        r: Math.random() * 2.2 + 0.8,
+        v: Math.random() * 0.7 + 0.35,
+        s: Math.random() * 0.6 + 0.2,
+        p: Math.random() * 6.28,
+        o: Math.random() * 0.5 + 0.4
+      };
+    }
+
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      c.style.width = W + 'px'; c.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(110, Math.max(35, W / 14)));
+      while (flakes.length < n) flakes.push(make(true));
+      flakes.length = n;
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    (function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.v;
+        f.p += 0.01 * f.s;
+        f.x += Math.sin(f.p) * 0.4 + 0.15;
+        if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+        if (f.x > W + 10) f.x = -10;
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(245,238,216,' + f.o + ')';
+        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
 
   renderReviews();
 </script>
