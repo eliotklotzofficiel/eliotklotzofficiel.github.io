@@ -84,6 +84,14 @@ footer{padding:2rem 1.25rem;text-align:center;color:var(--doux);font-size:.9rem}
 @media(max-width:700px){.portrait{height:46vh}.photos{grid-template-columns:1fr}.hero{padding-bottom:2rem}}
 @media(max-width:700px){.diapo{display:none}.portrait{height:42vh}}
 .portrait{filter:brightness(1.2)}
+
+/* ===== Effets au défilement ===== */
+.progression{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+h2::after{content:"";display:block;width:70px;height:3px;margin-top:.5rem;background:var(--or);transform-origin:left;transition:transform .8s .3s}
+.anim h2::after,h2.anim::after{transform:scaleX(0)}h2.anim.vu::after,.anim.vu h2::after{transform:none}
+.decale{opacity:0;transform:translateX(-30px);transition:opacity .6s,transform .6s}
+.decale.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.progression{display:none}.decale{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -225,6 +233,43 @@ if ("IntersectionObserver" in window) {
   }), { threshold: 0.1 });
   document.querySelectorAll("section .wrap > *").forEach(el => { el.classList.add("anim"); io.observe(el); });
 }
+</script>
+<script>
+/* Barre de progression, entrées décalées et chiffres qui comptent */
+(function () {
+  const barre = document.createElement("div");
+  barre.className = "progression";
+  document.body.appendChild(barre);
+  const avancer = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    barre.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", avancer, { passive: true });
+  avancer();
+
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add("vu");
+    const b = e.target.querySelector("b");
+    if (!b) return;
+    const [, n, suite] = b.textContent.match(/^(\d+)(.*)$/) || [];
+    if (!(n > 3)) return;
+    const debut = performance.now();
+    (function compter(t) {
+      const k = Math.min(Math.max((t - debut) / 1200, 0), 1);
+      b.textContent = Math.round(n * k) + suite;
+      if (k < 1) requestAnimationFrame(compter);
+    })(debut);
+  }), { threshold: 0.2 });
+  document.querySelectorAll(".chiffres li, .photos img, .dates li, .reseaux a").forEach(el => {
+    el.classList.add("decale");
+    el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 0.12 + "s";
+    el.addEventListener("transitionend", () => { if (el.classList.contains("vu")) { el.classList.remove("decale", "vu"); el.style.transitionDelay = ""; } });
+    io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
