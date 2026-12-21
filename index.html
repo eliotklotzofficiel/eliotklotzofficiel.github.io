@@ -2,1764 +2,229 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eliot Klotz | Site Officiel</title>
-<meta name="description" content="Eliot Klotz | Site Officiel, percussion, conservatoire de Strasbourg, Alsace.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliot Klotz, percussion en Alsace</title>
+<meta name="description" content="Eliot Klotz, percussionniste amateur au Conservatoire de Strasbourg. Orchestre, projets musicaux et renforts en Alsace.">
 <link rel="icon" href="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/PP%20R%C3%A9seaux%20Percu%20512x512%20rond%20fond%20transparent.png">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #E8C96A;
-    --gold-dim: #8B6E2E;
-    --black: #0A0A0A;
-    --dark: #111111;
-    --dark2: #1A1A1A;
-    --dark3: #252525;
-    --text: #D4C9A8;
-    --text-muted: #7A6E56;
-    --white: #F5EED8;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--text);
-    font-family: 'Raleway', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  /* GRAIN OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.35;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 1.5rem 3rem;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
-    transition: background 0.3s;
-  }
-
-  nav.scrolled {
-    background: rgba(10,10,10,0.97);
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-  }
-
-  .nav-logo {
-    font-family: 'Cinzel', serif;
-    font-size: 1.1rem;
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  /* NAV TOGGLE (mobile) */
-  .nav-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0.5rem;
-    justify-self: end;
-  }
-
-  .nav-toggle span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--gold);
-    transition: transform 0.3s, opacity 0.3s;
-  }
-
-  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-toggle.open span:nth-child(2) { opacity: 0; }
-  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .nav-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 140;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .nav-overlay.open { display: block; opacity: 1; }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    height: auto;
-    padding-bottom: 120px;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  .hero-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center 30%;
-    background-repeat: no-repeat;
-    filter: grayscale(80%) brightness(0.5) contrast(1.1);
-    opacity: 0;
-    transition: opacity 1.2s ease;
-  }
-
-  .hero-slide.active { opacity: 1; }
-
-  .hero-welcome {
-    position: absolute;
-    bottom: 14%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1rem, 2.8vw, 1.8rem);
-    letter-spacing: 0.5em;
-    color: var(--gold-light);
-    text-transform: uppercase;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.9);
-    z-index: 3;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 1s ease 0.3s;
-    white-space: nowrap;
-  }
-
-  .hero-slide.active .hero-welcome { opacity: 1; }
-
-  .hero-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 5;
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(201,168,76,0.4);
-    background: rgba(10,10,10,0.35);
-    color: var(--gold);
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    border-radius: 50%;
-    transition: all 0.3s;
-  }
-
-  .hero-arrow:hover {
-    background: rgba(201,168,76,0.15);
-    border-color: var(--gold);
-  }
-
-  .hero-arrow.prev { left: 2rem; }
-  .hero-arrow.next { right: 2rem; }
-
-  .hero-dots {
-    position: absolute;
-    bottom: 90px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 0.6rem;
-    z-index: 5;
-  }
-
-  .hero-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(201,168,76,0.3);
-    cursor: pointer;
-    transition: background 0.3s;
-  }
-
-  .hero-dot.active { background: var(--gold); }
-
-  .hero-bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg,
-      rgba(0,0,0,0.45) 0%,
-      rgba(0,0,0,0.25) 35%,
-      rgba(0,0,0,0.40) 65%,
-      rgba(0,0,0,0.90) 100%
-    );
-  }
-
-  .hero-rings {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-  }
-
-  .hero-rings circle {
-    fill: none;
-    stroke: rgba(201,168,76,0.07);
-    animation: pulse-ring 4s ease-in-out infinite;
-  }
-
-  .hero-rings circle:nth-child(2) { animation-delay: 1s; }
-  .hero-rings circle:nth-child(3) { animation-delay: 2s; }
-
-  @keyframes pulse-ring {
-    0%, 100% { stroke-opacity: 0.07; r: inherit; }
-    50% { stroke-opacity: 0.12; }
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    animation: fade-up 1.4s ease forwards;
-    opacity: 0;
-    transform: translateY(30px);
-    text-shadow: 0 2px 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.6);
-  }
-
-  @keyframes fade-up {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-eyebrow {
-    font-family: 'Cinzel', serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.5em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    opacity: 0.8;
-  }
-
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(4rem, 10vw, 8rem);
-    font-weight: 300;
-    line-height: 0.95;
-    color: var(--white);
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold-light);
-    font-weight: 300;
-  }
-
-  .hero-subtitle {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-    font-style: italic;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-    margin-top: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .hero-divider {
-    width: 60px;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold), transparent);
-    margin: 0 auto 2rem;
-  }
-
-  .hero-cta {
-    margin-bottom: 80px;
-    display: inline-block;
-    font-size: 0.7rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid rgba(201,168,76,0.4);
-    padding: 1rem 2.5rem;
-    text-decoration: none;
-    transition: all 0.3s;
-  }
-
-  .hero-cta:hover {
-    background: rgba(201,168,76,0.1);
-    border-color: var(--gold);
-    letter-spacing: 0.4em;
-  }
-
-  .scroll-indicator {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    animation: scroll-fade-in 0.6s 1.2s ease forwards, bob 2s 1.8s ease-in-out infinite;
-  }
-
-  @keyframes scroll-fade-in {
-    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
-    to   { opacity: 0.75; transform: translateX(-50%) translateY(0); }
-  }
-
-  @keyframes bob {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(6px); }
-  }
-
-  .scroll-indicator span {
-    font-size: 0.6rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-  }
-
-  /* SECTIONS COMMON */
-  section { padding: 7rem 0; }
-
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .section-label {
-    font-family: 'Cinzel', serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.5em;
-    color: var(--gold);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .section-label::before {
-    content: '';
-    display: block;
-    width: 30px;
-    height: 1px;
-    background: var(--gold);
-    flex-shrink: 0;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--white);
-    margin-bottom: 2rem;
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--gold-light);
-  }
-
-  /* ABOUT */
-  .about {
-    background: var(--dark);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .about::after {
-    content: '';
-    position: absolute;
-    right: -100px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(201,168,76,0.05) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 5rem;
-    align-items: center;
-  }
-
-  .about-text p {
-    font-size: 1.05rem;
-    line-height: 1.9;
-    color: var(--text);
-    margin-bottom: 1.5rem;
-    font-weight: 300;
-  }
-
-  .about-text p strong {
-    color: var(--gold-light);
-    font-weight: 500;
-  }
-
-  .about-visual {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .stat-item {
-    border-left: 2px solid rgba(201,168,76,0.3);
-    padding-left: 1.5rem;
-  }
-
-  .stat-number {
-    font-family: 'Cambria', serif;
-    font-size: 3rem;
-    font-weight: 300;
-    color: var(--gold);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-top: 0.3rem;
-  }
-
-  /* INSTRUMENTS */
-  .instruments {
-    background: var(--black);
-    position: relative;
-  }
-
-  .instruments-intro {
-    max-width: 650px;
-    margin-bottom: 4rem;
-  }
-
-  .instruments-intro p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: var(--text-muted);
-  }
-
-  .instruments-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(201,168,76,0.1);
-    border: 1px solid rgba(201,168,76,0.1);
-  }
-
-  .instrument-card {
-    background: var(--black);
-    padding: 2.5rem 2rem;
-    transition: background 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .instrument-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(to right, var(--gold), transparent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s;
-  }
-
-  .instrument-card:hover { background: var(--dark2); }
-  .instrument-card:hover::before { transform: scaleX(1); }
-
-  .instrument-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    display: block;
-    filter: sepia(100%) saturate(200%) brightness(90%) hue-rotate(10deg);
-  }
-
-  .instrument-name {
-    font-family: 'Cinzel', serif;
-    font-size: 0.85rem;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    margin-bottom: 0.8rem;
-    text-transform: uppercase;
-  }
-
-  .instrument-desc {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    color: var(--text-muted);
-  }
-
-  /* BLOG */
-  .blog {
-    background: var(--dark);
-  }
-
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  .blog-card {
-    border: 1px solid rgba(201,168,76,0.12);
-    padding: 2.5rem;
-    transition: border-color 0.3s, background 0.3s;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .blog-card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 100%;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .blog-card:hover {
-    border-color: rgba(201,168,76,0.3);
-    background: rgba(201,168,76,0.03);
-  }
-
-  .blog-card:hover::after { opacity: 1; }
-
-  .blog-card.featured {
-    grid-column: 1 / -1;
-    background: rgba(201,168,76,0.03);
-    border-color: rgba(201,168,76,0.2);
-  }
-
-  .blog-date {
-    font-family: 'Cinzel', serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    color: var(--gold-dim);
-    margin-bottom: 1rem;
-  }
-
-  .blog-card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-weight: 400;
-    color: var(--white);
-    line-height: 1.25;
-    margin-bottom: 1rem;
-  }
-
-  .blog-card.featured .blog-card-title { font-size: 2.2rem; }
-
-  .blog-excerpt {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .blog-tag {
-    display: inline-block;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid rgba(201,168,76,0.3);
-    padding: 0.3rem 0.8rem;
-  }
-
-  /* CONCERTS */
-  .concerts {
-    background: var(--black);
-    position: relative;
-  }
-
-  .concerts::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
-  }
-
-  .concerts-list {
-    margin-top: 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .concert-item {
-    display: grid;
-    grid-template-columns: 120px 1fr auto;
-    align-items: center;
-    gap: 2rem;
-    padding: 2rem 0;
-    border-bottom: 1px solid rgba(201,168,76,0.08);
-    transition: background 0.3s;
-    position: relative;
-  }
-
-  .concert-item:hover {
-    background: linear-gradient(to right, rgba(201,168,76,0.04), transparent);
-    padding-left: 1rem;
-    margin-left: -1rem;
-  }
-
-  .concert-date-block {
-    text-align: center;
-    border: 1px solid rgba(201,168,76,0.2);
-    padding: 0.8rem;
-    background: rgba(201,168,76,0.03);
-  }
-
-  .concert-day {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem;
-    font-weight: 300;
-    color: var(--gold);
-    line-height: 1;
-  }
-
-  .concert-month {
-    font-family: 'Cinzel', serif;
-    font-size: 0.6rem;
-    letter-spacing: 0.3em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-top: 0.2rem;
-  }
-
-  .concert-info { flex: 1; }
-
-  .concert-title-row {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .concert-logo {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    border-radius: 4px;
-    background: rgba(255,255,255,0.04);
-    flex-shrink: 0;
-  }
-
-  .concert-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: var(--white);
-  }
-
-  .concert-venue {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-  }
-
-  .concert-venue strong {
-    color: var(--text);
-    font-weight: 400;
-  }
-
-  .concert-badge {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 0.4rem 1rem;
-    border: 1px solid;
-    white-space: nowrap;
-  }
-
-  .concert-badge.upcoming {
-    color: var(--gold);
-    border-color: rgba(201,168,76,0.4);
-    background: rgba(201,168,76,0.06);
-  }
-
-  .concert-badge.sold-out {
-    color: var(--text-muted);
-    border-color: rgba(122,110,86,0.3);
-  }
-
-  .concert-badge.private {
-    color: var(--text-muted);
-    border-color: rgba(122,110,86,0.3);
-    background: rgba(122,110,86,0.05);
-  }
-
-  .concert-badge.few-left {
-    color: #C97050;
-    border-color: rgba(201,112,80,0.4);
-    background: rgba(201,112,80,0.06);
-  }
-
-  /* CONTACT / FOOTER */
-  .contact {
-    background: var(--dark);
-    text-align: center;
-    padding: 7rem 0 4rem;
-  }
-
-  .contact-email {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.5rem, 4vw, 3rem);
-    font-style: italic;
-    color: var(--gold-light);
-    text-decoration: none;
-    display: block;
-    margin: 2rem 0;
-    transition: color 0.3s;
-  }
-
-  .contact-email:hover { color: var(--white); }
-
-  .social-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
-    margin: 2rem 1rem;
-  }
-
-  .social-link {
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.3s;
-    border: 1px solid rgba(201,168,76,0.2);
-    padding: 0.5rem 1rem;
-  }
-
-  .social-link:hover { color: var(--gold); }
-
-  footer {
-    border-top: 1px solid rgba(201,168,76,0.1);
-    padding: 2rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--black);
-  }
-
-  .footer-logo {
-    font-family: 'Cinzel', serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.3em;
-    color: var(--gold-dim);
-  }
-
-  .footer-copy {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-  }
-
-  /* GOLD SEPARATOR */
-  .gold-sep {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
-    margin: 0;
-  }
-
-  /* AVIS / COMMENTAIRES */
-  .reviews {
-    background: var(--dark2);
-    position: relative;
-  }
-
-  .reviews-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    margin-top: 3rem;
-  }
-
-  /* Formulaire */
-  .review-form-wrapper {
-    border: 1px solid rgba(201,168,76,0.15);
-    padding: 2.5rem;
-    background: rgba(201,168,76,0.02);
-    position: relative;
-  }
-
-  .review-form-wrapper::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-  }
-
-  .review-form-title {
-    font-family: 'Cinzel', serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.8rem;
-  }
-
-  /* Étoiles interactives */
-  .star-rating {
-    display: flex;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-  }
-
-  .star-rating input { display: none; }
-
-  .star-rating label {
-    font-size: 1.8rem;
-    color: rgba(201,168,76,0.2);
-    cursor: pointer;
-    transition: color 0.2s, transform 0.15s;
-    line-height: 1;
-  }
-
-  .star-rating label:hover,
-  .star-rating label:hover ~ label,
-  .star-rating input:checked ~ label {
-    color: var(--gold);
-  }
-
-  .star-rating label:hover { transform: scale(1.15); }
-
-  .review-name-input,
-  .review-textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(201,168,76,0.15);
-    color: var(--text);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 300;
-    padding: 0.9rem 1rem;
-    outline: none;
-    resize: none;
-    transition: border-color 0.3s;
-    margin-bottom: 1rem;
-  }
-
-  .review-name-input:focus,
-  .review-textarea:focus {
-    border-color: rgba(201,168,76,0.5);
-  }
-
-  .review-name-input::placeholder,
-  .review-textarea::placeholder {
-    color: var(--text-muted);
-    font-style: italic;
-  }
-
-  .review-submit {
-    display: inline-block;
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 400;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid rgba(201,168,76,0.4);
-    padding: 0.85rem 2rem;
-    cursor: pointer;
-    transition: all 0.3s;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-
-  .review-submit:hover {
-    background: rgba(201,168,76,0.08);
-    border-color: var(--gold);
-    letter-spacing: 0.4em;
-  }
-
-  /* Liste des avis */
-  .reviews-list-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    max-height: 520px;
-    overflow-y: auto;
-    padding-right: 0.5rem;
-  }
-
-  .reviews-list-wrapper::-webkit-scrollbar { width: 3px; }
-  .reviews-list-wrapper::-webkit-scrollbar-track { background: transparent; }
-  .reviews-list-wrapper::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
-
-  .review-card {
-    border: 1px solid rgba(201,168,76,0.1);
-    padding: 1.5rem 1.8rem;
-    background: rgba(201,168,76,0.02);
-    animation: fade-up 0.4s ease forwards;
-  }
-
-  .review-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.7rem;
-  }
-
-  .review-author {
-    font-family: 'Cinzel', serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    color: var(--gold);
-    text-transform: uppercase;
-  }
-
-  .review-stars-display {
-    color: var(--gold);
-    font-size: 0.9rem;
-    letter-spacing: 0.05em;
-  }
-
-  .review-stars-display .empty-star {
-    color: rgba(201,168,76,0.2);
-  }
-
-  .review-text {
-    font-size: 0.88rem;
-    line-height: 1.7;
-    color: var(--text-muted);
-    font-style: italic;
-  }
-
-  .reviews-empty {
-    color: var(--text-muted);
-    font-style: italic;
-    font-size: 0.9rem;
-    opacity: 0.6;
-    padding: 2rem 0;
-    text-align: center;
-  }
-
-  .review-success {
-    font-family: 'Cinzel', serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    color: var(--gold);
-    text-transform: uppercase;
-    text-align: center;
-    padding: 0.8rem;
-    border: 1px solid rgba(201,168,76,0.3);
-    background: rgba(201,168,76,0.05);
-    margin-top: 1rem;
-    display: none;
-  }
-
-  .review-delete-btn {
-    margin-top: 0.8rem;
-    background: transparent;
-    border: 1px solid rgba(201,168,76,0.15);
-    color: var(--text-muted);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.8rem;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-
-  .review-delete-btn:hover {
-    border-color: rgba(180,60,60,0.5);
-    color: #c07070;
-    background: rgba(180,60,60,0.05);
-  }
-
-  /* ================= THÈME DE NOËL (actif du 1er déc. au 6 janv.) ================= */
-  :root { --noel-red: #D4473B; --noel-pine: #3F8F68; }
-
-  @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-  @keyframes shimmer { to { background-position: 200% center; } }
-  @keyframes spin-slow { to { transform: rotate(360deg); } }
-  @keyframes swing { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
-  @keyframes glow-pulse {
-    0%,100% { box-shadow: 0 0 0 rgba(212,71,59,0); }
-    50% { box-shadow: 0 0 18px rgba(212,71,59,0.35); }
-  }
-
-  .snow {
-    position: fixed; inset: 0;
-    pointer-events: none;
-    z-index: 90;
-  }
-
-  .garland {
-    position: fixed; top: 0; left: 0; right: 0;
-    height: 30px;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 101;
-  }
-  .garland svg { position: absolute; top: 0; left: 0; }
-  .bulb {
-    position: absolute;
-    width: 7px; height: 11px;
-    margin-left: -3.5px;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    background: var(--c);
-    box-shadow: 0 0 9px 2px var(--c);
-    animation: twinkle 2.4s ease-in-out infinite;
-  }
-  .bulb::before {
-    content: '';
-    position: absolute;
-    top: -3px; left: 2px;
-    width: 3px; height: 4px;
-    background: #6b5724;
-    border-radius: 1px;
-  }
-
-  body.festive nav { padding-top: 2rem; }
-
-  .hero-noel {
-    display: none;
-    font-family: 'Cinzel', serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: #F3D98A;
-    margin-bottom: 1.2rem;
-    animation: twinkle 3s ease-in-out infinite;
-  }
-  body.festive .hero-noel.on { display: block; }
-
-  body.festive .hero-title em {
-    background: linear-gradient(90deg, #C9A84C 0%, #FFF3C4 25%, #C9A84C 50%, #FFF3C4 75%, #C9A84C 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    text-shadow: none;
-    filter: drop-shadow(0 2px 14px rgba(0,0,0,0.85));
-    animation: shimmer 5s linear infinite;
-  }
-
-  body.festive .hero-cta {
-    border-color: rgba(212,71,59,0.6);
-    animation: glow-pulse 3s ease-in-out infinite;
-  }
-  body.festive .hero-cta:hover { background: rgba(212,71,59,0.12); border-color: var(--noel-red); }
-
-  body.festive .section-label::after {
-    content: '❄';
-    display: inline-block;
-    color: #CFE3F0;
-    font-size: 0.9rem;
-    letter-spacing: 0;
-    animation: spin-slow 12s linear infinite;
-  }
-
-  body.festive .gold-sep {
-    height: 2px;
-    background: linear-gradient(to right, transparent 0%, var(--gold) 18%, var(--noel-red) 38%, var(--gold) 50%, var(--noel-pine) 62%, var(--gold) 82%, transparent 100%);
-    opacity: 0.75;
-  }
-
-  /* Boule de Noël suspendue au bloc date */
-  body.festive .concert-date-block {
-    position: relative;
-    border-color: rgba(212,71,59,0.4);
-  }
-  body.festive .concert-date-block::before {
-    content: '';
-    position: absolute;
-    top: -26px; left: 50%;
-    width: 16px; height: 26px;
-    margin-left: -8px;
-    transform-origin: 50% 0;
-    background:
-      radial-gradient(circle at 38% calc(100% - 9px), #FF8E80 0 2px, transparent 2.5px),
-      radial-gradient(circle at 50% calc(100% - 8px), #D4473B 0 8px, transparent 8.5px),
-      linear-gradient(#8B6E2E, #8B6E2E) 50% 0 / 1px 14px no-repeat;
-    animation: swing 3.2s ease-in-out infinite;
-  }
-  body.festive .concert-badge.upcoming {
-    color: #F3D98A;
-    border-color: rgba(212,71,59,0.55);
-    background: rgba(212,71,59,0.08);
-    animation: glow-pulse 3s ease-in-out infinite;
-  }
-
-  body.festive .instrument-card:hover .instrument-icon { animation: swing 1s ease-in-out infinite; }
-
-  /* Apparition au scroll */
-  .reveal { opacity: 0; transform: translateY(26px); }
-  .reveal.in { animation: fade-up 0.8s ease forwards; }
-
-  @media (max-width: 768px) {
-    body.festive nav { padding-top: 1.8rem; }
-    .hero-noel { font-size: 0.65rem; letter-spacing: 0.3em; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bulb, .hero-noel, .hero-cta, .concert-badge, body.festive .hero-title em,
-    body.festive .section-label::after, body.festive .concert-date-block::before,
-    body.festive .instrument-card:hover .instrument-icon { animation: none !important; }
-    .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    .reviews-grid { grid-template-columns: 1fr; }
-    nav { grid-template-columns: 1fr auto; padding: 1.2rem 1.5rem; }
-    .nav-toggle { display: flex; }
-    .nav-links {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100vh;
-      width: min(75vw, 300px);
-      background: rgba(10,10,10,0.98);
-      border-left: 1px solid rgba(201,168,76,0.15);
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 2rem;
-      padding: 2rem 2.5rem;
-      transform: translateX(100%);
-      transition: transform 0.4s ease;
-      z-index: 150;
-    }
-    .nav-links.open { transform: translateX(0); }
-    .nav-links a { font-size: 0.9rem; letter-spacing: 0.15em; }
-    .hero-arrow { width: 36px; height: 36px; font-size: 0.85rem; }
-    .hero-arrow.prev { left: 0.7rem; }
-    .hero-arrow.next { right: 0.7rem; }
-    .hero-welcome { letter-spacing: 0.3em; }
-    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .instruments-grid { grid-template-columns: 1fr; }
-    .blog-grid { grid-template-columns: 1fr; }
-    .blog-card.featured { grid-column: 1; }
-    .concert-item { grid-template-columns: 90px 1fr; }
-    .concert-badge { display: none; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-  }
+:root{--fond:#f7f6f1;--fond2:#eceee7;--texte:#262b29;--doux:#59625d;--sapin:#1f4d3a;--bordeaux:#7a2834;--or:#b8933f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{background:var(--fond);color:var(--texte);font:1.05rem/1.7 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15;color:var(--sapin)}
+h1{font-size:clamp(3rem,9vw,5.5rem)} h2{font-size:2.1rem;margin-bottom:1.2rem} h3{font-size:1.3rem;margin:1.8rem 0 .5rem}
+a{color:var(--sapin)} a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+img{max-width:100%;display:block;border-radius:6px}
+.wrap{max-width:960px;margin:auto;padding:0 1.25rem}
+nav{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid #d9dcd2}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding-block:.7rem}
+nav a{text-decoration:none;font-size:.95rem;margin-right:1rem} nav a:last-child{margin-right:0}
+nav .nom{font:500 1.15rem Newsreader,serif}
+.bandeau{display:none;background:var(--bordeaux);color:#fff;text-align:center;padding:.45rem 1rem;font-size:.95rem}
+.hero,.duo{display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:center}
+.hero{padding-block:4.5rem}
+.hero p{margin:.8rem 0;color:var(--doux)}
+.hero .accroche{font:1.45rem/1.45 Newsreader,serif;color:var(--texte);max-width:28ch}
+.btn{display:inline-block;margin:1rem .6rem 0 0;padding:.7rem 1.4rem;border:1px solid var(--sapin);border-radius:4px;text-decoration:none;font-weight:600}
+.btn.plein{background:var(--sapin);color:#fff}
+section{padding-block:3.5rem} .alt{background:var(--fond2)}
+p{max-width:65ch} p+p{margin-top:1rem}
+.chiffres{list-style:none;border-left:2px solid var(--or);padding-left:1.5rem;color:var(--doux)}
+.chiffres b{display:block;font:500 2.4rem/1.1 Newsreader,serif;color:var(--bordeaux)}
+.chiffres li+li{margin-top:1.2rem}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.8rem}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
+.dates{list-style:none}
+.dates li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid #cfd3c8}
+.dates time{color:var(--bordeaux);font-weight:600}
+.reseaux{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.reseaux a{border:1px solid var(--sapin);border-radius:4px;padding:.45rem 1rem;text-decoration:none}
+.mail{font:1.5rem Newsreader,serif;overflow-wrap:anywhere}
+footer{padding:2rem 1.25rem;text-align:center;color:var(--doux);font-size:.9rem}
+@media(max-width:700px){.hero,.duo{grid-template-columns:1fr;gap:2rem}.hero{padding-block:2.5rem}.dates li{grid-template-columns:1fr;gap:0}}
+
+/* ===== NOËL : à supprimer après les fêtes (CSS + bloc script « NOËL ») ===== */
+.noel .bandeau{display:block}
+.guirlande{height:16px;border-top:1px solid var(--sapin);background:radial-gradient(circle at 12px 8px,var(--bordeaux) 4px,transparent 5px) 0 0/72px 16px,radial-gradient(circle at 36px 11px,var(--or) 4px,transparent 5px) 0 0/72px 16px,radial-gradient(circle at 60px 8px,var(--sapin) 4px,transparent 5px) 0 0/72px 16px}
+.flocon{position:fixed;top:-2rem;z-index:4;pointer-events:none;color:#9fb6c4;animation:chute linear infinite}
+@keyframes chute{to{transform:translate(30px,110vh) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flocon{display:none}}
+
+/* ===== Fonds photo et animations ===== */
+.hero{position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:85vh;padding-inline:max(1.25rem,calc((100% - 920px)/2))}
+.diapo{position:absolute;inset:0;z-index:-2;background:center/cover;opacity:0;animation:diapo 21s infinite}
+.diapo:nth-child(2){animation-delay:7s}.diapo:nth-child(3){animation-delay:14s}
+@keyframes diapo{0%{opacity:0;transform:scale(1)}8%,33%{opacity:1}41%{opacity:0;transform:scale(1.1)}100%{opacity:0}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,30,23,.9),rgba(12,30,23,.55))}
+.hero{background:#10271e}
+.hero h1,.hero p,.hero .accroche,.hero .btn{color:#fff}
+.hero .btn{border-color:#fff}.hero .btn.plein{background:var(--bordeaux);border-color:var(--bordeaux)}
+.hero>div>*{animation:entree .9s both}.hero>div>:nth-child(2){animation-delay:.15s}.hero>div>:nth-child(3){animation-delay:.3s}
+@keyframes entree{from{opacity:0;transform:translateY(20px)}}
+.photo-fond{background:linear-gradient(rgba(12,30,23,.86),rgba(12,30,23,.86)),var(--img) center/cover}
+.photo-fond,.photo-fond h2,.photo-fond h3,.photo-fond a,.photo-fond .dates time{color:#fff}
+@media(min-width:900px){.photo-fond{background-attachment:fixed}}
+.photos img{transition:transform .5s}.photos img:hover{transform:scale(1.05)}
+.btn,.reseaux a{transition:transform .25s}.btn:hover,.reseaux a:hover{transform:translateY(-3px)}
+.anim{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.anim.vu{opacity:1;transform:none}
+.guirlande{animation:scintille 1.6s ease-in-out infinite alternate}
+@keyframes scintille{to{filter:brightness(1.7) saturate(1.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.diapo:first-child{opacity:1}.anim{opacity:1;transform:none}}
+
+
+/* ===== Portrait pleine hauteur ===== */
+.hero{grid-template-columns:1fr}
+.hero>div{max-width:440px}
+.portrait{position:absolute;top:0;right:0;width:52%;height:100%;object-fit:cover;object-position:center top;border-radius:0;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);animation:apparait 1.4s both}
+@keyframes apparait{from{opacity:0}}
+@media(max-width:700px){.hero{padding-top:0}.portrait{position:static;order:-1;width:calc(100% + 2.5rem);max-width:none;margin-inline:-1.25rem;height:65vh;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}
+@media(prefers-reduced-motion:reduce){.portrait{animation:none}}
+@media(max-width:700px){.portrait{height:46vh}.photos{grid-template-columns:1fr}.hero{padding-bottom:2rem}}
+@media(max-width:700px){.diapo{display:none}.portrait{height:42vh}}
+.portrait{filter:brightness(1.2)}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#" class="nav-logo">E·K</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">À propos</a></li>
-    <li><a href="#instruments">Instruments</a></li>
-    <li><a href="#blog">Blog</a></li>
-    <li><a href="#concerts">Concerts</a></li>
-    <li><a href="#avis">Avis</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="nav-overlay" id="navOverlay"></div>
+<div class="bandeau" id="bandeau"></div>
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="nom" href="#">Eliot Klotz</a>
+  <div><a href="#apropos">À propos</a><a href="#instruments">Instruments</a><a href="#concerts">Concerts</a><a href="#contact">Contact</a></div>
+</div></nav>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="hero-slide active" style="background-image:url('https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/PP%20R%C3%A9seaux%20Percu.jpg')">
-      <span class="hero-welcome">Bienvenue</span>
-    </div>
-    <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/marimba%20mhg.jpg')"></div>
-    <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/image%20vibra.jpeg')"></div>
-    <div class="hero-slide" style="background-image:url('https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/drums%20mhg.jpg')"></div>
-    <div class="hero-bg-overlay"></div>
-    <button class="hero-arrow prev" id="heroPrev" aria-label="Photo précédente">&#10094;</button>
-    <button class="hero-arrow next" id="heroNext" aria-label="Photo suivante">&#10095;</button>
-    <div class="hero-dots" id="heroDots"></div>
+<header class="wrap hero">
+  <span class="diapo" aria-hidden="true" style="background-image:url(https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/marimba%20mhg.jpg)"></span>
+  <span class="diapo" aria-hidden="true" style="background-image:url(https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/image%20vibra.jpeg)"></span>
+  <span class="diapo" aria-hidden="true" style="background-image:url(https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/drums%20mhg.jpg)"></span>
+  <div>
+    <h1>Eliot Klotz</h1>
+    <p>Percussion, Conservatoire de Strasbourg, Alsace</p>
+    <p class="accroche">Je joue des percussions, surtout pour le plaisir de le faire avec d’autres.</p>
+    <a class="btn plein" href="#concerts">Concerts</a><a class="btn" href="#contact">Me contacter</a>
   </div>
+  <img class="portrait" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/PP%20R%C3%A9seaux%20Percu.jpg" alt="Portrait d’Eliot Klotz">
+</header>
 
-  <div class="hero-content">
-    <p class="hero-noel" id="heroNoel"></p>
-    <p class="hero-eyebrow">Percussion · Conservatoire de Strasbourg · Alsace</p>
-    <h1 class="hero-title">Eliot <em>Klotz</em></h1>
-    <p class="hero-subtitle">Percussion, orchestre, et tout ce qui va avec</p>
-    <div class="hero-divider"></div>
-    <a href="#concerts" class="hero-cta">Concerts</a>
+<main>
+<section class="alt" id="apropos"><div class="wrap duo">
+  <div>
+    <h2>À propos</h2>
+    <p>Je fais de la musique depuis 12 ans. J’ai commencé par 5 ans de batterie, puis j’ai découvert le reste des percussions. Je joue en orchestre depuis 7 ans, et à la Musique Harmonie de Gambsheim depuis septembre 2024.</p>
+    <p>Après avoir obtenu mon 2e cycle, je suis en 3e cycle amateur (COA) au Conservatoire de Strasbourg, avec à terme le Certificat d’Études Musicales (CEM). C’est un parcours exigeant qui me permet d’avancer à mon rythme, en gardant un bon équilibre avec le reste de mes activités.</p>
+    <p>Ce que je cherche dans la musique : jouer ensemble, rencontrer des gens et progresser dans une bonne ambiance, sans esprit de compétition. J’aime les projets collectifs, et la pédagogie m’attire : j’aimerais peut-être un jour transmettre à mon tour.</p>
   </div>
-  <div class="scroll-indicator">
-    <span>Découvrir</span>
-    <div class="scroll-line"></div>
+  <ul class="chiffres"><li><b>12 ans</b>de musique</li><li><b>7 ans</b>d’orchestre</li><li><b>3e cycle</b>COA à Strasbourg</li></ul>
+</div></section>
+
+<section id="instruments"><div class="wrap">
+  <h2>Instruments</h2>
+  <p>Je pratique l’ensemble des percussions, selon les besoins de l’orchestre ou du projet : les claviers (marimba, xylophone, vibraphone, glockenspiel), la batterie, la caisse claire, les timbales et les petites percussions. J’aime toucher à tout.</p>
+  <div class="photos">
+    <img loading="lazy" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/marimba%20mhg.jpg" alt="Au marimba">
+    <img loading="lazy" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/image%20vibra.jpeg" alt="Au vibraphone">
+    <img loading="lazy" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/drums%20mhg.jpg" alt="À la batterie">
   </div>
-</section>
+  <h3>En vidéo</h3>
+  <iframe loading="lazy" src="https://www.youtube.com/embed/Oi4lUIXgNQc" title="Vidéo d’Eliot Klotz" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+</div></section>
 
-<div class="gold-sep"></div>
+<section class="photo-fond" id="concerts" style="--img:url(https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/marimba%20mhg.jpg)"><div class="wrap">
+  <h2>Concerts et événements</h2>
+  <h3>Prochaines dates</h3>
+  <ul class="dates" id="avenir"></ul>
+  <h3>Dates passées</h3>
+  <ul class="dates" id="passes"></ul>
+</div></section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text">
-        <div class="section-label">À propos</div>
-        <h2 class="section-title">Eliot <em>Klotz</em></h2>
-        <p>Tout a commencé tôt, mes parents avaient compris avant moi que taper sur tout ce qui traînait n'était pas une lubie. Après <strong>12 ans de musique</strong> dont 5 de batterie, j'ai découvert le reste : claviers, timbales, caisse claire, petites percussions. Un univers bien plus large que je ne le pensais.</p>
-        <p>Je suis en <strong>3ème cycle (COA)</strong>, 1ère année, au <strong>Conservatoire de Strasbourg</strong>, après avoir réussi mon examen de fin de 2ème cycle. L'objectif à terme reste le <strong>DEM</strong> (Diplôme d'Études Musicales), qui conclut le cursus du conservatoire.</p>
-        <p>Ce que j'aime par-dessus tout : <strong>jouer en orchestre</strong>. Tenir le temps pour un ensemble, dialoguer avec les autres pupitres, c'est là que je suis le mieux. Je joue en orchestre depuis 7 ans, et depuis septembre 2024 je fais partie de la <strong>Musique Harmonie de Gambsheim</strong>. La percussion, c'est mon hobby sérieux, pas ma carrière, mais quelque chose qui compte vraiment.</p>
-      </div>
-      <div class="about-visual">
-        <img src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/PP%20R%C3%A9seaux%20Percu.jpg" alt="Photo Eliot Klotz" style="width:100%; max-width:340px; border-radius:10px; margin-bottom:1.5rem; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
-        <div class="stat-item">
-          <div class="stat-number">12</div>
-          <div class="stat-label">Années de musique</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">7</div>
-          <div class="stat-label">Années de scène</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">COA</div>
-          <div class="stat-label">3ème cycle · 1ère année</div>
-        </div>
-      </div>
-    </div>
+<section class="photo-fond" id="contact" style="--img:url(https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/drums%20mhg.jpg)"><div class="wrap">
+  <h2>Me contacter</h2>
+  <p>Un renfort d’orchestre, de la musique de chambre, une création, un concert à organiser ou une autre idée ? Écrivez-moi.</p>
+  <p><a class="mail" href="mailto:eliot.percussions.sup@gmail.com">eliot.percussions.sup@gmail.com</a></p>
+  <div class="reseaux">
+    <a href="https://www.instagram.com/eliotklotzofficiel/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@EliotKlotzOfficiel" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.facebook.com/profile.php?id=61565067290188" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.threads.com/@eliotklotzofficiel" target="_blank" rel="noopener">Threads</a>
   </div>
-</section>
+</div></section>
+</main>
 
-<div class="gold-sep"></div>
-
-<section class="video" id="video">
-  <div class="container">
-    <div class="section-label">Vidéo</div>
-    <h2 class="section-title">En <em>vidéo</em></h2>
-
-    <div style="position:relative; padding-bottom:56.25%; height:0; margin-top:1rem;">
-      <iframe 
-        src="https://www.youtube.com/embed/Oi4lUIXgNQc"
-        frameborder="0"
-        allow="encrypted-media"
-        allowfullscreen
-        style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:12px;">
-      </iframe>
-    </div>
-
-  </div>
-</section>
-
-<!-- INSTRUMENTS -->
-<section class="instruments" id="instruments">
-  <div class="container">
-    <div class="section-label">Instruments</div>
-    <h2 class="section-title">Les instruments,<br><em>un par un</em></h2>
-    <div class="instruments-intro">
-      <p>Les percussions couvrent un spectre large : du mélodique au rythmique, de l'orchestre symphonique à l'harmonie. Voilà ce que je pratique.</p>
-    </div>
-    <div class="instruments-grid">
-      <div class="instrument-card">
-        <span class="instrument-icon">🎹</span>
-        <div class="instrument-name">Claviers Percussions</div>
-        <p class="instrument-desc">Marimba, xylophone, vibraphone, glockenspiel, les claviers sont ce que je préfère. Précision mélodique et gestuelle percussive dans un même instrument.</p>
-      </div>
-      <div class="instrument-card">
-        <span class="instrument-icon">🥁</span>
-        <div class="instrument-name">Batterie</div>
-        <p class="instrument-desc">Mon point de départ. Cinq ans à construire ma technique et mon écoute. La batterie m'a appris ce que ça veut dire de tenir un rythme pour un groupe.</p>
-      </div>
-      <div class="instrument-card">
-        <span class="instrument-icon">🎶</span>
-        <div class="instrument-name">Caisse Claire</div>
-        <p class="instrument-desc">L'instrument de la précision. En orchestre, chaque coup compte, chaque nuance doit être juste. Un instrument qui demande beaucoup de travail.</p>
-      </div>
-      <div class="instrument-card">
-        <span class="instrument-icon">🪘</span>
-        <div class="instrument-name">Timbales (Timpani)</div>
-        <p class="instrument-desc">Les grandes voix de l'orchestre. Les timbales demandent de gérer les accords, les roulements et les changements de hauteur en direct, un vrai travail d'oreille.</p>
-      </div>
-      <div class="instrument-card">
-        <span class="instrument-icon">✨</span>
-        <div class="instrument-name">Petites Percussions d'Orchestre</div>
-        <p class="instrument-desc">Triangle, cymbales, tambourin, wood-blocks, castagnettes… Discrets mais indispensables, ils font la couleur d'un orchestre.</p>
-      </div>
-      <div class="instrument-card">
-        <span class="instrument-icon">🎵</span>
-        <div class="instrument-name">Orchestre & Ensemble</div>
-        <p class="instrument-desc">Ce que je préfère de loin. Jouer au sein d'un orchestre, tenir le temps, écouter, trouver sa place. C'est là que je m'amuse le plus.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="gold-sep"></div>
-
-<!-- BLOG -->
-<section class="blog" id="blog">
-  <div class="container">
-    <div class="section-label">Blog</div>
-    <h2 class="section-title">Ce qui me fait<br><em>avancer</em></h2>    <div class="blog-grid">
-
-      <div class="blog-card featured">
-        <h3 class="blog-card-title">La percussion me rend heureux, et j'essaie d'en faire quelque chose qui compte</h3>
-        <p class="blog-excerpt">Il y a des choses qu'on sait très tôt et qu'on met du temps à formuler. Faire de la percussion, pour moi, c'est un hobby sérieux, pas une carrière, pas une vocation capitale, mais quelque chose que je fais vraiment. Ce qui m'intéresse, c'est de participer à des projets concrets avec des gens passionnés. La Musique Harmonie de Gambsheim en est un bon exemple : des musiciens sérieux, une vraie exigence collective. Et peut-être un jour enseigner dans une petite école de musique. Pourquoi pas.</p>
-        <span class="blog-tag">Parcours</span>
-        <span class="blog-tag" style="margin-left:0.5rem;">Projets</span>
-      </div>
-
-      <div class="blog-card">
-        <h3 class="blog-card-title">J'ai eu mon 2ème cycle, et je rentre en COA à la rentrée</h3>
-        <p class="blog-excerpt">J'ai réussi mon examen de fin de 2ème cycle en juin 2026. À la rentrée prochaine, j'intègre le COA (3ème cycle) au Conservatoire de Strasbourg. Ce n'est pas le sommet, c'est une nouvelle étape, avec des exigences plus importantes. Ce que je vise à terme reste le DEM, le Diplôme d'Études Musicales.</p>
-        <span class="blog-tag">Conservatoire</span>
-      </div>
-
-      <div class="blog-card">
-        <h3 class="blog-card-title">Jouer en orchestre : ce que ça m'apprend sur moi-même</h3>
-        <p class="blog-excerpt">En orchestre, on ne peut pas tricher. On ne peut pas se cacher derrière un solo. Il faut écouter, s'effacer parfois, être là au bon moment. C'est l'endroit où j'apprends le plus, et aussi celui où je m'amuse le plus, ce qui n'est pas pour me déplaire.</p>
-        <span class="blog-tag">Orchestre</span>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="gold-sep"></div>
-
-<!-- CONCERTS -->
-<section class="concerts" id="concerts">
-  <div class="container">
-    <div class="section-label">Concerts & Événements</div>
-    <h2 class="section-title">Concerts <em>à venir</em></h2>
-    <div class="concerts-list">
-
-      <div class="concert-item">
-        <div class="concert-date-block">
-          <div class="concert-day">20</div>
-          <div class="concert-month">Décembre</div>
-        </div>
-        <div class="concert-info">
-          <div class="concert-title-row">
-            <div class="concert-title">Concert à Boofzheim</div>
-          </div>
-          <div class="concert-venue">Avec l'<strong>Harmonie de Boofzheim</strong> · en renfort</div>
-        </div>
-        <div class="concert-badge upcoming">À venir</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="gold-sep"></div>
-
-<!-- AVIS -->
-<section class="reviews" id="avis">
-  <div class="container">
-    <div class="section-label">Avis</div>
-    <h2 class="section-title">Ce que vous<br><em>en pensez</em></h2>
-
-    <div class="reviews-grid">
-
-      <!-- Formulaire -->
-      <div class="review-form-wrapper">
-        <div class="review-form-title">Laisser un avis</div>
-
-        <div class="star-rating" id="starRating">
-          <input type="radio" name="stars" id="s5" value="5">
-          <label for="s5" title="5 étoiles">★</label>
-          <input type="radio" name="stars" id="s4" value="4">
-          <label for="s4" title="4 étoiles">★</label>
-          <input type="radio" name="stars" id="s3" value="3">
-          <label for="s3" title="3 étoiles">★</label>
-          <input type="radio" name="stars" id="s2" value="2">
-          <label for="s2" title="2 étoiles">★</label>
-          <input type="radio" name="stars" id="s1" value="1">
-          <label for="s1" title="1 étoile">★</label>
-        </div>
-
-        <input
-          type="text"
-          class="review-name-input"
-          id="reviewName"
-          placeholder="Votre prénom (facultatif)"
-          maxlength="40"
-        >
-
-        <textarea
-          class="review-textarea"
-          id="reviewText"
-          rows="5"
-          placeholder="Partagez votre ressenti…"
-          maxlength="400"
-        ></textarea>
-
-        <button class="review-submit" onclick="submitReview()">Publier l'avis</button>
-        <div class="review-success" id="reviewSuccess">✦ Merci pour votre avis ✦</div>
-      </div>
-
-      <!-- Liste des avis -->
-      <div class="reviews-list-wrapper" id="reviewsList">
-        <div class="reviews-empty" id="reviewsEmpty">Soyez le premier à laisser un avis.</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="gold-sep"></div>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="section-label" style="justify-content:center;">Contact</div>
-    <h2 class="section-title" style="text-align:center;">Me <em>contacter</em></h2>
-    <p style="color:var(--text-muted); max-width:500px; margin:0 auto; line-height:1.8; font-size:1rem;">
-      Pour des concerts, collaborations, projets musicaux ou toute demande, n'hésite pas à me contacter directement.
-    </p>
-    <a href="mailto:eliot.percussions.sup@gmail.com" class="contact-email">eliot.percussions.sup@gmail.com</a>
-    <div class="social-links">
-      <a href="https://www.instagram.com/eliotklotzofficiel/" class="social-link" target="_blank">Instagram</a>
-      <a href="https://www.youtube.com/@EliotKlotzOfficiel" class="social-link" target="_blank">YouTube</a>
-      <a href="https://www.facebook.com/profile.php?id=61565067290188" class="social-link" target="_blank">Facebook</a>
-      <a href="https://www.threads.com/@eliotklotzofficiel" class="social-link" target="_blank">Threads</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-logo">Eliot Klotz</div>
-  <div class="footer-copy">© 2026 · Eliot Klotz</div>
-</footer>
+<footer>© 2026 Eliot Klotz</footer>
 
 <script>
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-  });
+/* ===== CONCERTS : ajoutez une ligne par date (AAAA-MM-JJ).
+   Le classement entre « prochaines » et « passées » est automatique. ===== */
+const CONCERTS = [
+  { date: "2026-12-20", titre: "Concert à Boofzheim", detail: "En renfort avec l’Harmonie de Boofzheim" },
+];
 
-  // --- MENU MOBILE ---
-  const navToggle = document.getElementById('navToggle');
-  const navLinksEl = document.getElementById('navLinks');
-  const navOverlay = document.getElementById('navOverlay');
-
-  function closeMenu() {
-    navToggle.classList.remove('open');
-    navLinksEl.classList.remove('open');
-    navOverlay.classList.remove('open');
+(function () {
+  const maintenant = Date.now();
+  const fin = c => Date.parse(c.date + "T23:59:59+01:00");
+  const format = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  function remplir(id, liste, vide) {
+    const ul = document.getElementById(id);
+    if (!liste.length) { ul.innerHTML = "<li>" + vide + "</li>"; return; }
+    ul.innerHTML = liste.map(c =>
+      `<li><time datetime="${c.date}">${format.format(new Date(c.date + "T12:00:00Z"))}</time><div><strong>${c.titre}</strong><br>${c.detail}</div></li>`
+    ).join("");
   }
+  const tri = [...CONCERTS].sort((a, b) => a.date.localeCompare(b.date));
+  remplir("avenir", tri.filter(c => fin(c) >= maintenant), "Les prochaines dates seront annoncées ici.");
+  remplir("passes", tri.filter(c => fin(c) < maintenant).reverse(), "Aucune pour le moment.");
+})();
 
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
-    navLinksEl.classList.toggle('open');
-    navOverlay.classList.toggle('open');
-  });
+/* ===== NOËL : s’arrête seul le 7 janvier 2027 ===== */
+(function () {
+  // Heure de Paris, heure d’hiver (UTC+1), quel que soit le fuseau du visiteur
+  const noel  = Date.parse("2026-12-25T00:00:00+01:00");
+  const apres = Date.parse("2026-12-26T00:00:00+01:00");
+  const an    = Date.parse("2027-01-01T00:00:00+01:00");
+  const stop  = Date.parse("2027-01-07T00:00:00+01:00");
+  if (Date.now() >= stop) return;
 
-  navOverlay.addEventListener('click', closeMenu);
-  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMenu));
+  document.body.classList.add("noel");
+  const bandeau = document.getElementById("bandeau");
+  const guirlande = document.createElement("div");
+  guirlande.className = "guirlande";
+  guirlande.setAttribute("aria-hidden", "true");
+  bandeau.after(guirlande);
 
-  // --- CARROUSEL PHOTOS DU HERO ---
-  (function() {
-    const slides = document.querySelectorAll('.hero-slide');
-    const dotsContainer = document.getElementById('heroDots');
-    let current = 0;
-    let autoplayTimer;
-
-    slides.forEach((_, i) => {
-      const dot = document.createElement('div');
-      dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
-      dot.addEventListener('click', () => goToSlide(i));
-      dotsContainer.appendChild(dot);
-    });
-    const dots = document.querySelectorAll('.hero-dot');
-
-    function goToSlide(index) {
-      slides[current].classList.remove('active');
-      dots[current].classList.remove('active');
-      current = (index + slides.length) % slides.length;
-      slides[current].classList.add('active');
-      dots[current].classList.add('active');
-      resetAutoplay();
-    }
-
-    function resetAutoplay() {
-      clearInterval(autoplayTimer);
-      autoplayTimer = setInterval(() => goToSlide(current + 1), 6000);
-    }
-
-    document.getElementById('heroNext').addEventListener('click', () => goToSlide(current + 1));
-    document.getElementById('heroPrev').addEventListener('click', () => goToSlide(current - 1));
-
-    resetAutoplay();
-  })();
-
-  // --- SYSTÈME D'AVIS ---
-  let reviews = JSON.parse(localStorage.getItem('ek_reviews') || '[]');
-  let adminUnlocked = false;
-
-  function checkAdmin() {
-    if (adminUnlocked) return true;
-    const pwd = prompt('Mot de passe administrateur :');
-    if (pwd === 'suppr67') { adminUnlocked = true; return true; }
-    alert('Mot de passe incorrect.');
-    return false;
+  function majCompteur() {
+    const t = Date.now(), reste = noel - t;
+    let texte;
+    if (reste > 0) {
+      const min = Math.ceil(reste / 60000);
+      const j = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
+      texte = `Noël dans ${j ? j + " j " : ""}${h} h ${String(m).padStart(2, "0")} min`;
+    } else if (t < apres) texte = "Joyeux Noël !";
+    else if (t < an) texte = "Bonnes fêtes de fin d’année";
+    else texte = "Bonne année 2027 !";
+    bandeau.textContent = texte;
   }
+  majCompteur();
+  setInterval(majCompteur, 1000);
 
-  function deleteReview(realIndex) {
-    if (!checkAdmin()) return;
-    reviews.splice(realIndex, 1);
-    localStorage.setItem('ek_reviews', JSON.stringify(reviews));
-    renderReviews();
+  for (let i = 0; i < 18; i++) {
+    const f = document.createElement("span");
+    f.className = "flocon";
+    f.textContent = "❄";
+    f.setAttribute("aria-hidden", "true");
+    f.style.cssText = `left:${Math.random() * 95}vw;font-size:${8 + Math.random() * 10}px;animation-duration:${10 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s`;
+    document.body.appendChild(f);
   }
-
-  function renderReviews() {
-    const list = document.getElementById('reviewsList');
-    const empty = document.getElementById('reviewsEmpty');
-    list.querySelectorAll('.review-card').forEach(c => c.remove());
-    if (reviews.length === 0) { empty.style.display = 'block'; return; }
-    empty.style.display = 'none';
-    [...reviews].map((r, i) => ({ r, i })).reverse().forEach(({ r, i }) => {
-      const card = document.createElement('div');
-      card.className = 'review-card';
-      const fullStars = '★'.repeat(r.stars);
-      const emptyStars = '<span class="empty-star">' + '★'.repeat(5 - r.stars) + '</span>';
-      card.innerHTML = `
-        <div class="review-card-header">
-          <span class="review-author">${r.name || 'Anonyme'}</span>
-          <span class="review-stars-display">${fullStars}${emptyStars}</span>
-        </div>
-        <p class="review-text">${r.text}</p>
-        <button class="review-delete-btn" onclick="deleteReview(${i})">✕ Supprimer</button>
-      `;
-      list.appendChild(card);
-    });
-  }
-
-  function submitReview() {
-    const starsInput = document.querySelector('input[name="stars"]:checked');
-    const text = document.getElementById('reviewText').value.trim();
-    const name = document.getElementById('reviewName').value.trim();
-
-    if (!starsInput) { alert('Veuillez sélectionner une note.'); return; }
-    if (!text) { alert('Veuillez écrire un commentaire.'); return; }
-
-    const review = {
-      stars: parseInt(starsInput.value),
-      name: name || '',
-      text: text,
-      date: new Date().toLocaleDateString('fr-FR')
-    };
-
-    reviews.push(review);
-    localStorage.setItem('ek_reviews', JSON.stringify(reviews));
-    renderReviews();
-
-    // Reset form
-    document.getElementById('reviewText').value = '';
-    document.getElementById('reviewName').value = '';
-    document.querySelectorAll('input[name="stars"]').forEach(i => i.checked = false);
-
-    // Show success message
-    const success = document.getElementById('reviewSuccess');
-    success.style.display = 'block';
-    setTimeout(() => { success.style.display = 'none'; }, 3000);
-  }
-
-  // --- AMBIANCE DE NOËL (automatique du 1er décembre au 6 janvier) ---
-  (function() {
-    const now = new Date();
-    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-    const festive = m === 11 || (m === 0 && d <= 6);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Apparition au scroll (toute l'année)
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.instrument-card, .blog-card, .concert-item, .stat-item, .review-form-wrapper').forEach((el, i) => {
-        el.classList.add('reveal');
-        el.style.animationDelay = ((i % 3) * 0.1) + 's';
-        io.observe(el);
-      });
-    }
-
-    if (!festive) return;
-    document.body.classList.add('festive');
-
-    // Compte à rebours / voeux dans le hero
-    const pill = document.getElementById('heroNoel');
-    const noel = new Date(y, 11, 25);
-    const today = new Date(y, m, d);
-    const diff = Math.round((noel - today) / 86400000);
-    let txt = '';
-    if (m === 0) txt = 'Bonne année ' + y;
-    else if (diff > 1) txt = 'Noël dans ' + diff + ' jours';
-    else if (diff === 1) txt = 'Noël, c\'est demain';
-    else if (diff === 0) txt = 'Joyeux Noël';
-    else txt = 'Bonne année ' + (y + 1);
-    pill.textContent = '✦ ' + txt + ' ✦';
-    pill.classList.add('on');
-
-    // Mention dans le pied de page
-    const copy = document.querySelector('.footer-copy');
-    if (copy) copy.textContent += ' · Joyeuses fêtes 🎄';
-
-    // Guirlande lumineuse
-    const g = document.createElement('div');
-    g.className = 'garland';
-    g.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(g);
-    const colors = ['#D4473B', '#E8C96A', '#3F8F68', '#F5EED8', '#D4473B', '#E8C96A'];
-
-    function buildGarland() {
-      const w = window.innerWidth;
-      const seg = Math.max(120, Math.min(190, w / 6));
-      const sag = 9, gap = 34;
-      const yAt = x => { const t = (x % seg) / seg; return 3 + sag * (1 - Math.pow(2 * t - 1, 2)); };
-      let path = 'M0 ' + yAt(0).toFixed(1);
-      for (let x = 4; x <= w + 4; x += 4) path += ' L' + x + ' ' + yAt(x).toFixed(1);
-      let bulbs = '', i = 0;
-      for (let x = gap / 2; x < w; x += gap, i++) {
-        bulbs += '<span class="bulb" style="left:' + x + 'px;top:' + yAt(x).toFixed(1) +
-                 'px;--c:' + colors[i % colors.length] + ';animation-delay:' + ((i % 7) * 0.35) + 's"></span>';
-      }
-      g.innerHTML = '<svg width="' + w + '" height="' + (sag + 8) + '"><path d="' + path +
-                    '" fill="none" stroke="#6b5724" stroke-width="1.2"/></svg>' + bulbs;
-    }
-    buildGarland();
-    let rt;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildGarland, 150); });
-
-    // Neige
-    if (reduce) return;
-    const c = document.createElement('canvas');
-    c.className = 'snow';
-    c.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(c);
-    const ctx = c.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let W, H, flakes = [];
-
-    function make(init) {
-      return {
-        x: Math.random() * W,
-        y: init ? Math.random() * H : -10,
-        r: Math.random() * 2.2 + 0.8,
-        v: Math.random() * 0.7 + 0.35,
-        s: Math.random() * 0.6 + 0.2,
-        p: Math.random() * 6.28,
-        o: Math.random() * 0.5 + 0.4
-      };
-    }
-
-    function size() {
-      W = window.innerWidth; H = window.innerHeight;
-      c.width = W * dpr; c.height = H * dpr;
-      c.style.width = W + 'px'; c.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, Math.max(35, W / 14)));
-      while (flakes.length < n) flakes.push(make(true));
-      flakes.length = n;
-    }
-    size();
-    window.addEventListener('resize', size);
-
-    (function tick() {
-      ctx.clearRect(0, 0, W, H);
-      for (const f of flakes) {
-        f.y += f.v;
-        f.p += 0.01 * f.s;
-        f.x += Math.sin(f.p) * 0.4 + 0.15;
-        if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
-        if (f.x > W + 10) f.x = -10;
-        ctx.beginPath();
-        ctx.fillStyle = 'rgba(245,238,216,' + f.o + ')';
-        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    })();
-  })();
-
-  renderReviews();
+})();
 </script>
-
+<script>
+/* Apparition des blocs au défilement */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll("section .wrap > *").forEach(el => { el.classList.add("anim"); io.observe(el); });
+}
+</script>
 </body>
 </html>
