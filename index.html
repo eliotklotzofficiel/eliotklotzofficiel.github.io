@@ -45,12 +45,14 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
 footer{padding:2rem 1.25rem;text-align:center;color:var(--doux);font-size:.9rem}
 @media(max-width:700px){.hero,.duo{grid-template-columns:1fr;gap:2rem}.hero{padding-block:2.5rem}.dates li{grid-template-columns:1fr;gap:0}}
 
-/* ===== NOËL : à supprimer après les fêtes (CSS + bloc script « NOËL ») ===== */
-.noel .bandeau{display:block}
-.guirlande{height:16px;border-top:1px solid var(--sapin);background:radial-gradient(circle at 12px 8px,var(--bordeaux) 4px,transparent 5px) 0 0/72px 16px,radial-gradient(circle at 36px 11px,var(--or) 4px,transparent 5px) 0 0/72px 16px,radial-gradient(circle at 60px 8px,var(--sapin) 4px,transparent 5px) 0 0/72px 16px}
-.flocon{position:fixed;top:-2rem;z-index:4;pointer-events:none;color:#9fb6c4;animation:chute linear infinite}
-@keyframes chute{to{transform:translate(30px,110vh) rotate(180deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flocon{display:none}}
+/* ===== NOUVEL AN : s’arrête seul le 7 janvier ===== */
+.nouvelan .bandeau{display:block;background:#111a3a;color:#f4d58a;font-weight:600;font-variant-numeric:tabular-nums}
+.guirlande{height:4px;background:linear-gradient(90deg,var(--or),#f4d58a,var(--bordeaux),#f4d58a,var(--or))}
+.confetti{position:fixed;top:-2rem;z-index:4;pointer-events:none;width:7px;height:12px;animation:chute linear infinite}
+@keyframes chute{to{transform:translate(30px,110vh) rotate(720deg)}}
+.feu{position:fixed;z-index:4;pointer-events:none;width:5px;height:5px;border-radius:50%;opacity:0;animation:explose 1.4s ease-out forwards}
+@keyframes explose{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.confetti,.feu{display:none}}
 
 /* ===== Fonds photo et animations ===== */
 .hero{position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:85vh;padding-inline:max(1.25rem,calc((100% - 920px)/2))}
@@ -184,45 +186,64 @@ const CONCERTS = [
   remplir("passes", tri.filter(c => fin(c) < maintenant).reverse(), "Aucune pour le moment.");
 })();
 
-/* ===== NOËL : s’arrête seul le 7 janvier 2027 ===== */
+/* ===== NOUVEL AN : s’arrête seul le 7 janvier 2027 ===== */
 (function () {
   // Heure de Paris, heure d’hiver (UTC+1), quel que soit le fuseau du visiteur
-  const noel  = Date.parse("2026-12-25T00:00:00+01:00");
-  const apres = Date.parse("2026-12-26T00:00:00+01:00");
-  const an    = Date.parse("2027-01-01T00:00:00+01:00");
-  const stop  = Date.parse("2027-01-07T00:00:00+01:00");
+  const an   = Date.parse("2027-01-01T00:00:00+01:00");
+  const stop = Date.parse("2027-01-07T00:00:00+01:00");
   if (Date.now() >= stop) return;
 
-  document.body.classList.add("noel");
+  document.body.classList.add("nouvelan");
   const bandeau = document.getElementById("bandeau");
   const guirlande = document.createElement("div");
   guirlande.className = "guirlande";
   guirlande.setAttribute("aria-hidden", "true");
   bandeau.after(guirlande);
 
+  // Temps restant : « 1 j 5 h 03 min 09 s »
+  function duree(ms) {
+    const sec = Math.ceil(ms / 1000);
+    const j = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600);
+    const m = Math.floor(sec % 3600 / 60), sc = sec % 60;
+    const deux = n => String(n).padStart(2, "0");
+    return `${j ? j + " j " : ""}${h} h ${deux(m)} min ${deux(sc)} s`;
+  }
+
   function majCompteur() {
-    const t = Date.now(), reste = noel - t;
-    let texte;
-    if (reste > 0) {
-      const min = Math.ceil(reste / 60000);
-      const j = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
-      texte = `Noël dans ${j ? j + " j " : ""}${h} h ${String(m).padStart(2, "0")} min`;
-    } else if (t < apres) texte = "Joyeux Noël !";
-    else if (t < an) texte = "Bonnes fêtes de fin d’année";
-    else texte = "Bonne année 2027 !";
-    bandeau.textContent = texte;
+    const reste = an - Date.now();
+    bandeau.textContent = reste > 0 ? "Nouvel An 2027 dans " + duree(reste) : "Bonne année 2027 ! 🥂";
   }
   majCompteur();
   setInterval(majCompteur, 1000);
 
-  for (let i = 0; i < 18; i++) {
-    const f = document.createElement("span");
-    f.className = "flocon";
-    f.textContent = "❄";
-    f.setAttribute("aria-hidden", "true");
-    f.style.cssText = `left:${Math.random() * 95}vw;font-size:${8 + Math.random() * 10}px;animation-duration:${10 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s`;
-    document.body.appendChild(f);
+  const couleurs = ["#b8933f", "#f4d58a", "#7a2834", "#1f4d3a", "#4a6fd1"];
+  const hasard = () => couleurs[Math.floor(Math.random() * couleurs.length)];
+
+  for (let i = 0; i < 24; i++) {
+    const c = document.createElement("span");
+    c.className = "confetti";
+    c.setAttribute("aria-hidden", "true");
+    c.style.cssText = `left:${Math.random() * 95}vw;background:${hasard()};animation-duration:${8 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s`;
+    document.body.appendChild(c);
   }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function feuArtifice() {
+    if (document.hidden) return;
+    const x = 10 + Math.random() * 80, y = 12 + Math.random() * 40, couleur = hasard();
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("span");
+      const angle = i / 24 * 2 * Math.PI, rayon = 60 + Math.random() * 40;
+      p.className = "feu";
+      p.setAttribute("aria-hidden", "true");
+      p.style.cssText = `left:${x}vw;top:${y}vh;background:${couleur};box-shadow:0 0 8px ${couleur};--x:${Math.cos(angle) * rayon}px;--y:${Math.sin(angle) * rayon}px`;
+      p.addEventListener("animationend", () => p.remove());
+      document.body.appendChild(p);
+    }
+  }
+  feuArtifice();
+  setInterval(feuArtifice, 2500);
 })();
 </script>
 <script>
