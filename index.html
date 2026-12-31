@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eliot Klotz, percussion en Alsace</title>
+<title>Eliot Klotz | Site Officiel</title>
 <meta name="description" content="Eliot Klotz, percussionniste amateur au Conservatoire de Strasbourg. Orchestre, projets musicaux et renforts en Alsace.">
 <link rel="icon" href="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/PP%20R%C3%A9seaux%20Percu%20512x512%20rond%20fond%20transparent.png">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -38,6 +38,8 @@ p{max-width:65ch} p+p{margin-top:1rem}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
 .dates{list-style:none}
 .dates li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid #cfd3c8}
+.dates .titre{display:flex;align-items:center;gap:.6rem}
+.dates .logo-mhg{width:30px;height:30px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:4px}
 .dates time{color:var(--bordeaux);font-weight:600}
 .reseaux{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
 .reseaux a{border:1px solid var(--sapin);border-radius:4px;padding:.45rem 1rem;text-decoration:none}
@@ -167,8 +169,15 @@ h2::after{content:"";display:block;width:70px;height:3px;margin-top:.5rem;backgr
 /* ===== CONCERTS : ajoutez une ligne par date (AAAA-MM-JJ).
    Le classement entre « prochaines » et « passées » est automatique. ===== */
 const CONCERTS = [
+  { date: "2026-11-28", titre: "Concert d’automne", detail: "Avec la Musique Harmonie de Gambsheim", mhg: true },
+  { date: "2026-11-29", titre: "Concert d’automne", detail: "Avec la Musique Harmonie de Gambsheim", mhg: true },
   { date: "2026-12-20", titre: "Concert à Boofzheim", detail: "En renfort avec l’Harmonie de Boofzheim" },
+  { date: "2027-03-27", titre: "Concert avec la Seïka Girls High School", detail: "20h00, EcRhin, Gambsheim. Avec la Musique Harmonie de Gambsheim", mhg: true },
+  { date: "2027-05-29", titre: "Concert de printemps", detail: "20h15, EcRhin, Gambsheim. Avec la Musique Harmonie de Gambsheim", mhg: true },
+  { date: "2027-05-30", titre: "Concert de printemps", detail: "17h00, EcRhin, Gambsheim. Avec la Musique Harmonie de Gambsheim", mhg: true },
 ];
+
+const LOGO_MHG = '<img class="logo-mhg" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/logo%20MHG.jpg" alt="Logo Musique Harmonie de Gambsheim">';
 
 (function () {
   const maintenant = Date.now();
@@ -178,7 +187,7 @@ const CONCERTS = [
     const ul = document.getElementById(id);
     if (!liste.length) { ul.innerHTML = "<li>" + vide + "</li>"; return; }
     ul.innerHTML = liste.map(c =>
-      `<li><time datetime="${c.date}">${format.format(new Date(c.date + "T12:00:00Z"))}</time><div><strong>${c.titre}</strong><br>${c.detail}</div></li>`
+      `<li><time datetime="${c.date}">${format.format(new Date(c.date + "T12:00:00Z"))}</time><div><strong class="titre">${c.mhg ? LOGO_MHG : ""}${c.titre}</strong><br>${c.detail}</div></li>`
     ).join("");
   }
   const tri = [...CONCERTS].sort((a, b) => a.date.localeCompare(b.date));
