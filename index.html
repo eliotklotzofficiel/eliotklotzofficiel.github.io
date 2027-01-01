@@ -40,6 +40,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
 .dates li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid #cfd3c8}
 .dates .titre{display:flex;align-items:center;gap:.6rem}
 .dates .logo-mhg{width:30px;height:30px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:4px}
+.dates .logo-phil{object-fit:cover;object-position:left center;background:#0a0a0a}
 .dates time{color:var(--bordeaux);font-weight:600}
 .reseaux{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
 .reseaux a{border:1px solid var(--sapin);border-radius:4px;padding:.45rem 1rem;text-decoration:none}
@@ -172,14 +173,15 @@ const CONCERTS = [
   { date: "2026-11-28", titre: "Concert d’automne", detail: "Avec la Musique Harmonie de Gambsheim", mhg: true },
   { date: "2026-11-29", titre: "Concert d’automne", detail: "Avec la Musique Harmonie de Gambsheim", mhg: true },
   { date: "2026-12-20", titre: "Concert à Boofzheim", detail: "En renfort avec l’Harmonie de Boofzheim" },
-  { date: "2027-01-08", titre: "Concert de Nouvel An", detail: "20h00, Foyer Saint-Paul, Strasbourg-Koenigshoffen. En renfort avec La Philharmonie, orchestre symphonique de Strasbourg, direction Rémy Abraham" },
-  { date: "2027-01-09", titre: "Concert de Nouvel An", detail: "20h30, Salle des Fêtes, Sarrebourg. En renfort avec La Philharmonie, orchestre symphonique de Strasbourg, direction Rémy Abraham" },
-  { date: "2027-01-10", titre: "Concert de Nouvel An", detail: "16h00, Espace François Mitterrand, Sarralbe. En renfort avec La Philharmonie, orchestre symphonique de Strasbourg, direction Rémy Abraham" },
+  { date: "2027-01-08", titre: "Concert de Nouvel An", detail: "20h00, Foyer Saint-Paul, Strasbourg-Koenigshoffen. En renfort avec La Philharmonie, orchestre symphonique de Strasbourg, direction Rémy Abraham", phil: true },
+  { date: "2027-01-09", titre: "Concert de Nouvel An", detail: "20h30, Salle des Fêtes, Sarrebourg. En renfort avec La Philharmonie, orchestre symphonique de Strasbourg, direction Rémy Abraham", phil: true },
+  { date: "2027-01-10", titre: "Concert de Nouvel An", detail: "16h00, Espace François Mitterrand, Sarralbe. En renfort avec La Philharmonie, orchestre symphonique de Strasbourg, direction Rémy Abraham", phil: true },
   { date: "2027-03-27", titre: "Concert avec la Seïka Girls High School", detail: "20h00, EcRhin, Gambsheim. Avec la Musique Harmonie de Gambsheim", mhg: true },
   { date: "2027-05-29", titre: "Concert de printemps", detail: "20h15, EcRhin, Gambsheim. Avec la Musique Harmonie de Gambsheim", mhg: true },
   { date: "2027-05-30", titre: "Concert de printemps", detail: "17h00, EcRhin, Gambsheim. Avec la Musique Harmonie de Gambsheim", mhg: true },
 ];
 
+const LOGO_PHIL = '<img class="logo-mhg logo-phil" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/logo%20La%20Philharmonie%20de%20Strasbourg.png" alt="Logo La Philharmonie de Strasbourg">';
 const LOGO_MHG = '<img class="logo-mhg" src="https://raw.githubusercontent.com/eliotklotzofficiel/eliotklotzofficiel.github.io/main/logo%20MHG.jpg" alt="Logo Musique Harmonie de Gambsheim">';
 
 (function () {
@@ -190,7 +192,7 @@ const LOGO_MHG = '<img class="logo-mhg" src="https://raw.githubusercontent.com/e
     const ul = document.getElementById(id);
     if (!liste.length) { ul.innerHTML = "<li>" + vide + "</li>"; return; }
     ul.innerHTML = liste.map(c =>
-      `<li><time datetime="${c.date}">${format.format(new Date(c.date + "T12:00:00Z"))}</time><div><strong class="titre">${c.mhg ? LOGO_MHG : ""}${c.titre}</strong><br>${c.detail}</div></li>`
+      `<li><time datetime="${c.date}">${format.format(new Date(c.date + "T12:00:00Z"))}</time><div><strong class="titre">${c.mhg ? LOGO_MHG : c.phil ? LOGO_PHIL : ""}${c.titre}</strong><br>${c.detail}</div></li>`
     ).join("");
   }
   const tri = [...CONCERTS].sort((a, b) => a.date.localeCompare(b.date));
